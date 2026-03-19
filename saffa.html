@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For my Utiee💕</title>
+    <style>
+        /* 1. RESET & BACKGROUND FULL SCREEN (Anti Terbelah) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            /* Background Langsung di Body */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* 2. DESAIN AMPLOP TERTUTUP */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-align: center;
+            z-index: 5;
+        }
+
+        .envelope-wrapper:hover { transform: scale(1.1); }
+
+        .envelope {
+            width: 180px;
+            height: 120px;
+            background: #ff4d4d;
+            position: relative;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Tutup Atas (Menghadap ke Bawah/Menutup Badan) */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 90px solid transparent;
+            border-right: 90px solid transparent;
+            border-top: 75px solid #ff3333; 
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+        }
+
+        /* Animasi Buka Tutup ke Atas */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .heart-icon {
+            color: white;
+            font-size: 35px;
+            animation: beat 1s infinite;
+            z-index: 1;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .instruction {
+            color: white;
+            margin-top: 25px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* 3. MODAL POP-UP */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 100;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5vh auto;
+            padding: 20px;
+            width: 85%;
+            max-width: 400px;
+            border-radius: 20px;
+            text-align: center;
+            animation: zoomIn 0.5s ease-out;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            background-color: #f3f3f3;
+        }
+
+        .birthday-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .fade { animation: fadeEffect 1.5s; }
+        @keyframes fadeEffect { from {opacity: 0.4} to {opacity: 1} }
+
+        h2 { color: #ff4d4d; margin-bottom: 10px; font-size: 20px; }
+        #typing-text { line-height: 1.6; color: #333; min-height: 70px; font-style: italic; font-size: 15px; }
+
+        @keyframes zoomIn {
+            from {transform: scale(0.5); opacity: 0;} 
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        /* 4. HUJAN EMOJI */
+        .heart-particle {
+            position: fixed;
+            top: -20px;
+            pointer-events: none;
+            z-index: 1000;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* 5. TOMBOL WA (Dibuat Tengah & Tanpa Tutup) */
+        .btn-group { margin-top: 20px; display: flex; justify-content: center; }
+
+        .btn-wa {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+        
+        .btn-wa:hover { transform: scale(1.05); background-color: #1ebe57; }
+    </style>
+</head>
+<body>
+
+    <audio id="myAudio" loop preload="auto">
+        <source src="https://files.catbox.moe/3rbpaa.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="envelope-wrapper" id="envWrapper" onclick="openSurat()">
+        <div class="envelope">
+            <span class="heart-icon">❤️</span>
+        </div>
+        <p class="instruction">Ada surat untuk utieeku💕</p>
+    </div>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <div class="slide-container">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1ndhLv5QaeUlP6CgJDk46sFmUgL___yoB" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/12uLch5Pw3Quu2Yew6EpRECZDya9QIA4e" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1d2JTrOz5Tb3rxNYH9iypqLn1LrTu1nXg" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1wuggy3LBT0IKEKQPb-pVRvp7F6DUBtKx" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1egaBroKeP-yUvSMc7iwXGxnqD54-2uqv" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1Cilrhibr1yqWnt6z5fRrhovsEMICX3rS" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1zo2x3oFSn9VbRgSDkcm8EjLYl-iu3y9D" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1rXbLt2zJbD91j5CvS-xmvHo32MgjHcld" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1apzDv7aPKDriSevMg2KTzy7yBIeV5FtC" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1bQg3zFygIUEeQCYJs-K7Y7ClNC6uCTLt" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/180NQ9YDbDzg48_ZxTlPPO_xmo_-fNo2d" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1r9auljRXCLPJpw_ScrPRSxJxoTvwM508" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1XjPhcsM9Sc5S81QSPreI8jIJ483I0--N" class="birthday-photo">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1Nrqa_LVWRgF7LnQ4bDqximoANthzFoDL" class="birthday-photo">
+            </div>
+
+            <h2>Barakallahu fii umrik, Utieeku 🎂</h2>
+            <p id="typing-text"></p>
+
+            <div class="btn-group">
+                <a href="https://wa.me/6287770596712" class="btn-wa" target="_blank"> I'm here🥰 </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    let heartInterval;
+    let slideIndex = 0;
+    let charIndex = 0;
+    const pesanUcapan = "Jarak cuma soal tempat, bukan soal rasa. Kamu tetap jadi rumah yang paling aku rindukan. Semoga di hari spesialmu ini, semua hal baik menemui kamu. Semoga kamu selalu dijaga di mana pun kamu berada, dilancarkan setiap langkahmu, dan dikelilingi kebahagiaan di setiap harimu. I’ll always be here, love you more than words can say...🎁💕";
+
+    function openSurat() {
+        const wrapper = document.getElementById("envWrapper");
+        const audio = document.getElementById("myAudio");
+
+        // 1. Animasi Amplop
+        wrapper.classList.add("open");
+
+        // 2. Play Audio
+        audio.play().catch(e => console.log("Audio diblokir browser: ", e));
+
+        // 3. Hujan Hati
+        if (!heartInterval) { 
+            heartInterval = setInterval(createHeart, 300); 
+        }
+
+        // 4. Modal Ucapan
+        setTimeout(() => {
+            document.getElementById("myModal").style.display = "block";
+            showSlides();
+            if(charIndex === 0) { typeWriter(); }
+            audio.play(); 
+        }, 800);
+    }
+
+    function showSlides() {
+        let slides = document.getElementsByClassName("birthday-photo");
+        for (let i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+        slideIndex++;
+        if (slideIndex > slides.length) {slideIndex = 1}    
+        slides[slideIndex-1].style.display = "block";  
+        slides[slideIndex-1].classList.add("fade");
+        setTimeout(showSlides, 3000); 
+    }
+
+    function typeWriter() {
+        if (charIndex < pesanUcapan.length) {
+            document.getElementById("typing-text").innerHTML += pesanUcapan.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeWriter, 100);
+        }
+    }
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-particle');
+        const shapes = ['❤️', '💖', '💗', '💓','🎁'];
+        heart.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+        heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+        heart.style.opacity = Math.random();
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+    }
+    </script>
+</body>
+</html>
